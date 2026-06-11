@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews - Sha Mart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sha<span>Mart</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="order.html">My Cart</a></li>
+        <li><a href="reviews.html" class="active">Reviews</a></li>
+      </ul>
+      <a href="order.html" class="nav-cart">
+        🛒 Cart
+        <span id="cart-badge"></span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>⭐ Customer Reviews</h1>
+    <p>Hamare khush customers kya kehte hain</p>
+  </div>
+
+  <section class="section">
+    <div class="reviews-layout">
+
+      <!-- LEFT: REVIEWS LIST -->
+      <div>
+        <!-- RATING SUMMARY -->
+        <div style="background:white; border-radius:12px; padding:24px; box-shadow:0 4px 20px rgba(0,0,0,0.08); margin-bottom:1.5rem; display:flex; align-items:center; gap:2rem; flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div style="font-size:3.5rem; font-weight:800; color:#e63946; line-height:1;">4.8</div>
+            <div style="font-size:1.2rem; margin:4px 0;">⭐⭐⭐⭐⭐</div>
+            <div style="font-size:0.8rem; color:#6c757d;">Overall Rating</div>
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span style="font-size:0.8rem; width:30px;">5⭐</span>
+              <div style="flex:1; background:#e9ecef; border-radius:4px; height:8px;"><div style="background:#e63946; width:80%; height:100%; border-radius:4px;"></div></div>
+              <span style="font-size:0.75rem; color:#6c757d;">80%</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <span style="font-size:0.8rem; width:30px;">4⭐</span>
+              <div style="flex:1; background:#e9ecef; border-radius:4px; height:8px;"><div style="background:#f4a261; width:15%; height:100%; border-radius:4px;"></div></div>
+              <span style="font-size:0.75rem; color:#6c757d;">15%</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:0.8rem; width:30px;">3⭐</span>
+              <div style="flex:1; background:#e9ecef; border-radius:4px; height:8px;"><div style="background:#ffd166; width:5%; height:100%; border-radius:4px;"></div></div>
+              <span style="font-size:0.75rem; color:#6c757d;">5%</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:1rem; color:#1d3557;">
+          💬 Customer Feedback
+        </h3>
+        <div id="reviews-container">
+          <!-- JS se fill hoga -->
+        </div>
+      </div>
+
+      <!-- RIGHT: REVIEW FORM + AD -->
+      <div>
+        <!-- AD BOX -->
+        <div class="ads-sidebar" style="margin-bottom:1.5rem;">
+          <div class="ad-placeholder">
+            <p style="font-weight:700; color:#1d3557; margin-bottom:4px;">📢 Advertise Here</p>
+            <p style="font-size:0.8rem;">Apna ad yahan lagao</p>
+            <a href="https://wa.me/923000000000" style="display:inline-block; margin-top:8px; background:#e63946; color:white; padding:6px 16px; border-radius:50px; font-size:0.8rem; font-weight:600;">Contact Now</a>
+          </div>
+        </div>
+
+        <!-- REVIEW FORM -->
+        <div style="background:white; border-radius:12px; padding:24px; box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:1.5rem; color:#1d3557;">
+            ✍️ Apna Review Likho
+          </h3>
+          <form id="review-form">
+            <div class="form-group">
+              <label>Aapka Naam *</label>
+              <input type="text" id="rev-name" placeholder="Jaise: Ahmed Ali" required>
+            </div>
+            <div class="form-group">
+              <label>Rating *</label>
+              <div class="star-rating">
+                <input type="radio" name="rating" id="r5" value="5">
+                <label for="r5">★</label>
+                <input type="radio" name="rating" id="r4" value="4">
+                <label for="r4">★</label>
+                <input type="radio" name="rating" id="r3" value="3">
+                <label for="r3">★</label>
+                <input type="radio" name="rating" id="r2" value="2">
+                <label for="r2">★</label>
+                <input type="radio" name="rating" id="r1" value="1">
+                <label for="r1">★</label>
+              </div>
+              <select id="rev-rating" style="display:none;">
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Product (optional)</label>
+              <input type="text" id="rev-product" placeholder="Konsa product liya?">
+            </div>
+            <div class="form-group">
+              <label>Aapka Review *</label>
+              <textarea id="rev-text" rows="4" placeholder="Apna experience likho..." required></textarea>
+            </div>
+            <button type="submit" class="btn-place-order" style="margin-top:0;">
+              ⭐ Review Submit Karo
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">Sha<span>Mart</span></div>
+        <p>Pakistan ki sabse bharosemand online store.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="order.html">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:03000000000">📞 0300-0000000</a>
+        <a href="https://wa.me/923000000000">📱 WhatsApp</a>
+      </div>
+      <div class="footer-col">
+        <h4>Socials</h4>
+        <a href="#">📘 Facebook</a>
+        <a href="#">📸 Instagram</a>
+        <a href="#">🎵 TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 ShaMart. Sab haq mahfooz hain.</div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Star rating fix — select sync
+    document.querySelectorAll('.star-rating input').forEach(star => {
+      star.addEventListener('change', () => {
+        document.getElementById('rev-rating').value = star.value;
+      });
+    });
+    // Default 5 stars
+    document.getElementById('r5').checked = true;
+    document.getElementById('rev-rating').value = '5';
+  </script>
+</body>
+</html>

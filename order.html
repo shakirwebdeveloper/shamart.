@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order - Sha Mart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sha<span>Mart</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="order.html" class="active">My Cart</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+      </ul>
+      <a href="order.html" class="nav-cart">
+        🛒 Cart
+        <span id="cart-badge"></span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>🛒 Mera Cart & Order</h1>
+    <p>Apna order complete karo — fast delivery, easy payment</p>
+  </div>
+
+  <section class="section" id="order-form-section">
+    <div class="order-layout">
+
+      <!-- LEFT: CART ITEMS + ORDER SUMMARY -->
+      <div>
+        <!-- Cart Items -->
+        <div class="cart-section" style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:1rem; color:#1d3557;">
+            🛍️ Cart Items
+          </h3>
+          <div id="cart-items">
+            <!-- JS se fill hoga -->
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="cart-section" id="order-summary" style="display:none;">
+          <h3 style="font-size:1rem; font-weight:700; margin-bottom:1rem; color:#1d3557;">💰 Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span id="subtotal">Rs. 0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee:</span>
+            <span id="delivery-fee">Rs. 200</span>
+          </div>
+          <div class="summary-total">
+            <span>Total:</span>
+            <span id="total-amount">Rs. 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: ORDER FORM -->
+      <div class="form-section">
+        <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:1.5rem; color:#1d3557;">
+          📝 Delivery Information
+        </h3>
+        <form id="order-form">
+          <div class="form-group">
+            <label>Apna Naam *</label>
+            <input type="text" id="cust-name" placeholder="Jaise: Ahmed Ali" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="cust-phone" placeholder="03XX-XXXXXXX" required>
+          </div>
+          <div class="form-group">
+            <label>Pura Address *</label>
+            <textarea id="cust-address" rows="2" placeholder="Ghar / mohalla ka pura address likho" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Sheher (City) *</label>
+            <input type="text" id="cust-city" placeholder="Jaise: Rawalpindi" required>
+          </div>
+
+          <!-- PAYMENT METHOD -->
+          <div class="form-group">
+            <label>💳 Payment Method *</label>
+            <div class="payment-options">
+              <div class="pay-option">
+                <input type="radio" name="payment" id="pay-cod" value="Cash on Delivery" checked>
+                <label for="pay-cod">💵<br>Cash on Delivery</label>
+              </div>
+              <div class="pay-option">
+                <input type="radio" name="payment" id="pay-easypaisa" value="EasyPaisa">
+                <label for="pay-easypaisa">📱<br>EasyPaisa</label>
+              </div>
+              <div class="pay-option">
+                <input type="radio" name="payment" id="pay-jazz" value="JazzCash">
+                <label for="pay-jazz">💳<br>JazzCash</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- DELIVERY TYPE -->
+          <div class="form-group">
+            <label>🚚 Delivery Type *</label>
+            <div class="delivery-options">
+              <div class="del-option">
+                <input type="radio" name="delivery" id="del-standard" value="Standard (3 din)" checked>
+                <label for="del-standard">📦<br>Standard<br><small>Rs. 200</small></label>
+              </div>
+              <div class="del-option">
+                <input type="radio" name="delivery" id="del-express" value="Express (1 din)">
+                <label for="del-express">⚡<br>Express<br><small>Rs. 400</small></label>
+              </div>
+              <div class="del-option">
+                <input type="radio" name="delivery" id="del-same" value="Same Day">
+                <label for="del-same">🔥<br>Same Day<br><small>Rs. 600</small></label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-place-order">
+            ✅ Order Place Karo
+          </button>
+          <p style="text-align:center; font-size:0.75rem; color:#6c757d; margin-top:10px;">
+            🔒 Aapki information bilkul safe hai
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS MESSAGE -->
+  <div id="order-success" style="padding:60px 5%;">
+    <div class="success-icon">🎉</div>
+    <h2>Order Ho Gaya!</h2>
+    <p>Shukriya! Aapka order successfully place ho gaya hai.</p>
+    <div class="order-id-box">Order ID: <span id="order-id"></span></div>
+    <p style="margin:1rem 0; font-size:0.9rem; color:#6c757d;">
+      📞 Hamara agent aapko 1-2 ghante mein call karega delivery confirm karne ke liye.
+    </p>
+    <a href="products.html" class="btn-primary" style="margin-top:1rem; display:inline-block;">
+      🛍️ Aur Shopping Karo
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">Sha<span>Mart</span></div>
+        <p>Pakistan ki sabse bharosemand online store.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="reviews.html">Reviews</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:03000000000">📞 0300-0000000</a>
+        <a href="https://wa.me/923000000000">📱 WhatsApp</a>
+      </div>
+      <div class="footer-col">
+        <h4>Payment</h4>
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.7);">💵 Cash on Delivery<br>📱 EasyPaisa<br>💳 JazzCash</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 ShaMart. Sab haq mahfooz hain.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Sha Mart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sha<span>Mart</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="order.html">My Cart</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+      </ul>
+      <a href="order.html" class="nav-cart">
+        🛒 Cart
+        <span id="cart-badge"></span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- AD BANNER -->
+  <div class="ads-banner">
+    <span class="ad-label">AD</span>
+    💥 Mega Sale — Sab products pe 20-40% discount! Limited time offer!
+    <span class="ad-label">SPONSORED</span>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h1>🛍️ Hamare Products</h1>
+    <p>Best quality, best prices — har roz naye products</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- SEARCH + FILTERS -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:gap; gap:1rem;">
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Product search karo...">
+          <button>🔍</button>
+        </div>
+        <div style="font-size:0.85rem; color:#6c757d;">
+          <strong id="product-count">6</strong> products mil gaye
+        </div>
+      </div>
+
+      <!-- CATEGORY FILTERS -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterByCategory('all')">All</button>
+        <button class="filter-btn" onclick="filterByCategory('Electronics')">📱 Electronics</button>
+        <button class="filter-btn" onclick="filterByCategory('Accessories')">👜 Accessories</button>
+        <button class="filter-btn" onclick="filterByCategory('Footwear')">👟 Footwear</button>
+        <button class="filter-btn" onclick="filterByCategory('Bags')">🎒 Bags</button>
+      </div>
+
+      <!-- AD BOX (Sidebar style inline) -->
+      <div style="background:linear-gradient(90deg,#e63946,#c1121f); border-radius:12px; padding:16px 24px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; color:white;">
+        <div>
+          <span style="font-size:0.7rem; opacity:0.8; letter-spacing:1px; text-transform:uppercase;">Sponsored</span>
+          <h4 style="font-size:1rem; font-weight:700;">EasyPaisa Se Pay Karo — 5% Cashback!
+            <br>
+            Name: Gull Raheem
+          <br>
+          Number: 
+            03301388934
+
+
+          </h4>
+        </div>
+        <a href="#" style="background:white; color:#e63946; padding:8px 20px; border-radius:50px; font-weight:700; font-size:0.85rem;">Janiye →</a>
+
+  <div class="payment-box">
+  <h3>💳 EasyPaisa Payment</h3>
+
+  <p>Send money to this number:</p>
+
+  <input type="text" value="03301388934" id="ep-number" readonly>
+
+  <button onclick="copyNumber()">📋 Copy Number</button>
+</div>
+
+
+
+      </div>
+
+
+      <!-- PRODUCTS GRID -->
+      <div class="products-grid" id="products-grid">
+        <!-- JS se fill hoga -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">Sha<span>Mart</span></div>
+        <p>Pakistan ki sabse bharosemand online store.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="order.html">Cart</a>
+        <a href="reviews.html">Reviews</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:03301388934">📞 0330-1388934</a>
+        <a href="https://wa.me/923301388934">📱 WhatsApp</a>
+      </div>
+      <div class="footer-col">
+        <h4>Payment</h4>
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.7);">💵 Cash on Delivery<br> 📱 EasyPaisa<br>🏦 JazzCash<br>💳 Bank Transfer</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 ShaMart. Sab haq mahfooz hain.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
